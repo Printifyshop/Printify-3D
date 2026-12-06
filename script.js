@@ -38,6 +38,43 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Printify Plaza: fresh 20-question rounds, a personal best, and rotating facts.
+
+    const pilotPanel = document.getElementById('pilotChatPanel');
+    const pilotToggle = document.getElementById('pilotChatToggle');
+    const pilotClose = document.getElementById('pilotChatClose');
+    const pilotForm = document.getElementById('pilotChatForm');
+    const pilotMessages = document.getElementById('pilotChatMessages');
+    function setPilotChatOpen(open) {
+        pilotPanel.hidden = !open; pilotToggle.setAttribute('aria-expanded', String(open));
+        if (open) document.getElementById('pilotChatInput').focus();
+    }
+    function appendPilotMessage(text, kind) {
+        const bubble = document.createElement('p'); bubble.className = `pilot-message pilot-${kind}`; bubble.textContent = text; pilotMessages.appendChild(bubble); pilotMessages.scrollTop = pilotMessages.scrollHeight;
+    }
+    function answerPilot(question) {
+        const q = question.toLowerCase();
+        const cards = [...document.querySelectorAll('.product-card[data-name]')].filter(card => !card.classList.contains('custom-design-card'));
+        const match = cards.find(card => q.includes(card.dataset.name.toLowerCase()));
+        if (match) return `${match.dataset.name} kost € ${Number(match.dataset.price).toFixed(2).replace('.', ',')}. ${match.dataset.desc} Klik op de productkaart voor foto's, opties en personalisatie (+ € 1,00).`;
+        if (/personal|naam/.test(q)) return 'Open de productdetails en vink “Personaliseer dit product met een naam” aan. Dat kost € 1,00 extra; de prijs op de productkaart is de basisprijs.';
+        if (/bestel|winkelwagen|verzend|bezorg/.test(q)) return 'Klik op In winkelwagen en daarna op je winkelwagen om je bestelling af te ronden. Bezorging in gemeente Velsen is gratis; buiten Velsen kost het € 4,00.';
+        if (/prijs|kost|euro|goedkoop/.test(q)) return 'Noem de productnaam, dan zoek ik de basisprijs voor je op. Een naam toevoegen kost € 1,00 extra.';
+        if (/cadeau|idee|aanraad|zoek|nodig|leuk/.test(q)) {
+            const item = /kat|poes/.test(q) ? cards.find(c => /kattenbal|kattenvoer puzzel/i.test(c.dataset.name)) : /telefoon|bureau|kabel/.test(q) ? cards.find(c => /telefoonhouder 2.0|kabel organizer/i.test(c.dataset.name)) : cards.find(c => /hexagon fidget|flexi draak|kattenbal/i.test(c.dataset.name));
+            if (item) return `Misschien past ${item.dataset.name} bij je: € ${Number(item.dataset.price).toFixed(2).replace('.', ',')}. ${item.dataset.desc} Open de kaart voor alle opties.`;
+        }
+        if (/3d|print|filament|pla|materiaal/.test(q)) return 'We maken onze producten met 3D-printers en filament. In Plaza vind je een quiz en weetjes. Wat wil je graag weten of maken?';
+        if (/hallo|hoi|hey|goedemorgen|goedenavond/.test(q)) return 'Hoi! Zoek je een product, wil je weten hoe bestellen werkt, of heb je een eigen idee?';
+        return `Ik denk met je mee over “${question.slice(0, 120)}”. Vertel wat je zoekt of voor wie het product is; dan geef ik een productidee of zoek ik informatie op. Voor een vraag die ik niet kan beantwoorden kun je mailen naar printify3dbedrijf@gmail.com.`;
+    }
+    pilotToggle.addEventListener('click', () => setPilotChatOpen(pilotPanel.hidden));
+    pilotClose.addEventListener('click', () => setPilotChatOpen(false));
+    pilotForm.addEventListener('submit', event => {
+        event.preventDefault(); const input = document.getElementById('pilotChatInput'); const q = input.value.trim(); if (!q) return;
+        appendPilotMessage(q, 'user'); appendPilotMessage(answerPilot(q), 'bot'); input.value = '';
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !pilotPanel.hidden) setPilotChatOpen(false); });
+
     const plazaQuiz = document.getElementById('plazaStartQuiz');
     if (plazaQuiz) {
         const factList = [
@@ -545,11 +582,17 @@ document.addEventListener('DOMContentLoaded', function () {
             const name = typeof item.name === 'string' ? item.name : '';
             const isCustomPrint = item.type === 'custom-design';
             const designUrl = isCustomPrint ? normalizeDesignUrl(item.designUrl) : '';
-            const canonicalPrice = isCustomPrint ? 0 : cartProductPrices.get(name);
+            const oldNameField = typeof item.personalizedName === 'string' ? item.personalizedName.trim().slice(0, 20) : '';
+            const engravedName = name === 'Sleutelhanger eigen naam'
+                ? (typeof item.engravedName === 'string' ? item.engravedName.trim().slice(0, 20) : oldNameField)
+                : '';
+            const personalizedName = name === 'Sleutelhanger eigen naam' ? '' : oldNameField;
+            const basePrice = isCustomPrint ? 0 : cartProductPrices.get(name);
+            const canonicalPrice = basePrice === undefined ? undefined : basePrice + (personalizedName ? 1 : 0);
             if (canonicalPrice === undefined || canonicalPrice === null || (isCustomPrint && (!designUrl || name !== 'Eigen ontwerp (3D-print)'))) return [];
             const quantity = Math.min(99, Math.max(1, Math.floor(Number(item.quantity) || 1)));
             const color = typeof item.color === 'string' ? item.color.slice(0, 80) : '';
-            return [{ name, price: canonicalPrice, quantity, color, ...(isCustomPrint ? { type: 'custom-design', designUrl } : {}) }];
+            return [{ name, price: canonicalPrice, quantity, color, personalizedName, engravedName, img: document.querySelector(`.product-card[data-name="${CSS.escape(name)}"]`)?.getAttribute('data-img')?.split(',')[0].trim() || '', ...(isCustomPrint ? { type: 'custom-design', designUrl } : {}) }];
         });
     }
 
@@ -574,6 +617,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const cartCountMobile = document.getElementById('cartCountMobile');
     const cartItemsList = document.getElementById('cartItemsList');
     const cartTotalPrice = document.getElementById('cartTotalPrice');
+    const recommendationsList = document.getElementById('cartRecommendationsList');
+    const recommendationsMoreBtn = document.getElementById('cartRecommendationsMoreBtn');
+    let showAllRecommendations = false;
+    const recommendationsStorageKey = 'printify_cart_recommendations_v1';
+    const proceedToCheckoutBtn = document.getElementById('proceedToCheckoutBtn');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const cartCheckoutActions = document.getElementById('cartCheckoutActions');
 
     function syncCartStorage() {
         window.cart = cart;
@@ -594,7 +644,18 @@ document.addEventListener('DOMContentLoaded', function () {
             if (cartTotalPrice) cartTotalPrice.textContent = '€ 0,00';
             const subtotalDisp = document.getElementById('cartSubtotalDisplay');
             if (subtotalDisp) subtotalDisp.textContent = '€ 0,00';
+            if (proceedToCheckoutBtn) {
+                proceedToCheckoutBtn.disabled = true;
+                proceedToCheckoutBtn.hidden = true;
+            }
+            if (checkoutForm) checkoutForm.hidden = true;
+            if (cartCheckoutActions) cartCheckoutActions.hidden = true;
+            renderCartRecommendations();
             return;
+        }
+        if (proceedToCheckoutBtn) {
+            proceedToCheckoutBtn.disabled = false;
+            if (checkoutForm?.hidden) proceedToCheckoutBtn.hidden = false;
         }
 
         let html = '';
@@ -607,8 +668,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const totalLabel = item.type === 'custom-design' ? 'Prijs volgt' : `€ ${itemTotal.toFixed(2).replace('.', ',')}`;
             html += `
                 <div class="cart-item" data-price="${item.price}" style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border);">
-                    <div>
+                    <img class="cart-item-thumb" src="${escapeCartHtml(item.img || '')}" alt="" onerror="this.hidden=true">
+                    <div class="cart-item-info">
                         <strong>${escapeCartHtml(item.name)}</strong> ${item.color ? `<br><small style="color:var(--text-muted);">Kleur: ${escapeCartHtml(item.color)}</small>` : ''}
+                        ${item.personalizedName ? `<br><small>Personalisatie: ${escapeCartHtml(item.personalizedName)} (+ € 1,00)</small>` : ''}
+                        ${item.engravedName ? `<br><small>Naam op sleutelhanger: ${escapeCartHtml(item.engravedName)}</small>` : ''}
                         ${item.designUrl ? `<br><a class="cart-design-link" href="${escapeCartHtml(item.designUrl)}" target="_blank" rel="noopener noreferrer">Bekijk ontwerp</a>` : ''}
                         <br><small style="color:#64748b;">${priceLabel}</small>
                     </div>
@@ -628,6 +692,91 @@ document.addEventListener('DOMContentLoaded', function () {
         // Eventuele displays bijwerken
         const subtotalDisp = document.getElementById('cartSubtotalDisplay');
         if (subtotalDisp) subtotalDisp.textContent = `€ ${totalPrice.toFixed(2).replace('.', ',')}`;
+        renderCartRecommendations();
+    }
+
+    function getFixedRecommendationNames() {
+        const productCards = [...document.querySelectorAll('.product-card[data-name]')];
+        const cardNames = new Set(productCards.map(card => card.getAttribute('data-name')));
+        let savedNames = [];
+        try {
+            savedNames = JSON.parse(localStorage.getItem(recommendationsStorageKey) || '[]');
+        } catch (e) {}
+        if (!Array.isArray(savedNames)) savedNames = [];
+        savedNames = [...new Set(savedNames.filter(name => cardNames.has(name)))].slice(0, 5);
+        if (savedNames.length < 5) {
+            const remaining = productCards
+                .map(card => card.getAttribute('data-name'))
+                .filter(name => !savedNames.includes(name) && !cart.some(item => item.name === name));
+            for (let i = remaining.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+            }
+            savedNames.push(...remaining.slice(0, 5 - savedNames.length));
+            try { localStorage.setItem(recommendationsStorageKey, JSON.stringify(savedNames)); } catch (e) {}
+        }
+        return savedNames;
+    }
+
+    let fixedRecommendationNames = null;
+    function renderCartRecommendations() {
+        if (!recommendationsList) return;
+        if (!fixedRecommendationNames) fixedRecommendationNames = getFixedRecommendationNames();
+        const inCart = new Set(cart.map(item => item.name));
+        const suggestions = fixedRecommendationNames
+            .map(name => document.querySelector(`.product-card[data-name="${CSS.escape(name)}"]`))
+            .filter(Boolean);
+        recommendationsList.innerHTML = suggestions.map((card, index) => {
+            const name = card.getAttribute('data-name');
+            const customDesign = card.classList.contains('custom-design-card');
+            const price = Number(card.getAttribute('data-price'));
+            const image = card.getAttribute('data-img')?.split(',')[0].trim() || '';
+            const needsOptions = customDesign || name === 'Sleutelhanger eigen naam';
+            const alreadyInCart = inCart.has(name);
+            const actionLabel = alreadyInCart ? `${name} staat al in je winkelwagen` : customDesign ? 'Bekijk eigen ontwerp laten printen' : needsOptions ? 'Bekijk opties' : `Voeg ${name} toe`;
+            return `<article class="cart-suggestion" ${index >= 3 && !showAllRecommendations ? 'hidden' : ''}>
+                ${customDesign ? '<div class="cart-suggestion-custom-icon" aria-hidden="true">✦</div>' : `<img src="${escapeCartHtml(image)}" alt="" loading="lazy" onerror="this.hidden=true">`}
+                <div class="cart-suggestion-copy"><strong>${escapeCartHtml(name)}</strong><span>${alreadyInCart ? 'Staat al in je winkelwagen' : customDesign ? 'Prijs na beoordeling' : `€ ${price.toFixed(2).replace('.', ',')}`}</span></div>
+                <button type="button" class="cart-suggestion-add${needsOptions ? ' cart-suggestion-options' : ''}${alreadyInCart ? ' cart-suggestion-in-cart' : ''}" ${alreadyInCart ? 'disabled' : customDesign ? 'data-custom-suggestion' : `data-suggestion-name="${escapeCartHtml(name)}"`} aria-label="${escapeCartHtml(actionLabel)}">${alreadyInCart ? '✓' : customDesign ? '↗' : needsOptions ? 'Kies' : '+'}</button>
+            </article>`;
+        }).join('') || '<p class="cart-suggestion-empty">Er zijn geen producten om aan te bevelen.</p>';
+        if (recommendationsMoreBtn) {
+            const extraCount = Math.max(0, suggestions.length - 3);
+            recommendationsMoreBtn.hidden = extraCount === 0;
+            recommendationsMoreBtn.textContent = showAllRecommendations ? 'Toon minder' : `Toon nog ${extraCount} producten`;
+        }
+    }
+    if (recommendationsMoreBtn) {
+        recommendationsMoreBtn.addEventListener('click', () => {
+            showAllRecommendations = !showAllRecommendations;
+            renderCartRecommendations();
+        });
+    }
+    if (recommendationsList) {
+        recommendationsList.addEventListener('click', event => {
+            const customButton = event.target.closest('[data-custom-suggestion]');
+            if (customButton) {
+                const customCard = document.querySelector('.product-card.custom-design-card');
+                if (customCard) {
+                    if (cartModal) cartModal.style.display = 'none';
+                    customCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    customCard.classList.add('cart-suggestion-target');
+                    window.setTimeout(() => customCard.classList.remove('cart-suggestion-target'), 1800);
+                }
+                return;
+            }
+            const button = event.target.closest('[data-suggestion-name]');
+            if (!button) return;
+            const name = button.dataset.suggestionName;
+            const card = document.querySelector(`.product-card[data-name="${CSS.escape(name)}"]`);
+            if (!card) return;
+            if (name === 'Sleutelhanger eigen naam') {
+                if (cartModal) cartModal.style.display = 'none';
+                card.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                return;
+            }
+            addToCart(name, Number(card.getAttribute('data-price')), '', { silent: true });
+        });
     }
 
     window.changeQuantity = function (index, change) {
@@ -644,18 +793,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function addToCart(name, price, color = '', details = {}) {
         const customDesignUrl = details.type === 'custom-design' ? normalizeDesignUrl(details.designUrl) : '';
-        const canonicalPrice = details.type === 'custom-design' ? 0 : cartProductPrices.get(name);
+        const personalizedName = name === 'Sleutelhanger eigen naam' ? '' : (typeof details.personalizedName === 'string' ? details.personalizedName.trim().slice(0, 20) : '');
+        const engravedName = name === 'Sleutelhanger eigen naam' && typeof details.engravedName === 'string' ? details.engravedName.trim().slice(0, 20) : '';
+        const basePrice = details.type === 'custom-design' ? 0 : cartProductPrices.get(name);
+        const canonicalPrice = basePrice === undefined ? undefined : basePrice + (personalizedName ? 1 : 0);
         if (canonicalPrice === undefined || canonicalPrice === null || (details.type === 'custom-design' && (!customDesignUrl || name !== 'Eigen ontwerp (3D-print)'))) return;
         color = typeof color === 'string' ? color.slice(0, 80) : '';
-        const existingIndex = cart.findIndex(item => item.name === name && item.color === color && item.designUrl === customDesignUrl);
+        const existingIndex = cart.findIndex(item => item.name === name && item.color === color && item.designUrl === customDesignUrl && item.personalizedName === personalizedName && item.engravedName === engravedName);
         if (existingIndex > -1) {
             cart[existingIndex].quantity = Math.min(99, cart[existingIndex].quantity + 1);
         } else {
-            cart.push({ name, price: canonicalPrice, quantity: 1, color, ...(details.type === 'custom-design' ? { type: 'custom-design', designUrl: customDesignUrl } : {}) });
+            const sourceCard = [...document.querySelectorAll('.product-card')].find(card => card.getAttribute('data-name') === name);
+            cart.push({ name, price: canonicalPrice, quantity: 1, color, personalizedName, engravedName, img: sourceCard?.getAttribute('data-img')?.split(',')[0].trim() || '', ...(details.type === 'custom-design' ? { type: 'custom-design', designUrl: customDesignUrl } : {}) });
         }
         updateCartUI();
         
-        if (cartChoiceModal) cartChoiceModal.style.display = 'flex';
+        if (cartChoiceModal && !details.silent) cartChoiceModal.style.display = 'flex';
+    }
+
+    if (proceedToCheckoutBtn) {
+        proceedToCheckoutBtn.addEventListener('click', () => {
+            if (!cart.length) return;
+            proceedToCheckoutBtn.hidden = true;
+            if (checkoutForm) checkoutForm.hidden = false;
+            if (cartCheckoutActions) cartCheckoutActions.hidden = false;
+            requestAnimationFrame(() => {
+                checkoutForm?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('klantNaam')?.focus({ preventScroll: true });
+            });
+        });
     }
 
     if (goToCartBtn) {
@@ -695,6 +861,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const card = btn.closest('.product-card');
             const name = card.getAttribute('data-name');
             const price = parseFloat(card.getAttribute('data-price'));
+            if (name === 'Hexagon fidget' || name === 'Sleutelhanger eigen naam') {
+                card.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                return;
+            }
             addToCart(name, price);
         });
     });
@@ -756,6 +926,24 @@ document.addEventListener('DOMContentLoaded', function () {
             if (card.classList.contains('custom-design-card')) return;
             if (e.target.closest('.stop-modal-propagation') || e.target.closest('button') || e.target.closest('select') || e.target.closest('.card-slider-arrow')) return;
 
+            const productName = card.getAttribute('data-name');
+            const isNameKeychain = productName === 'Sleutelhanger eigen naam';
+            const personalizationBox = document.querySelector('.personalization-box');
+            const keychainNameField = document.getElementById('keychainNameField');
+            const keychainNameInput = document.getElementById('keychainNameInput');
+            const personalizationEnabled = document.getElementById('personalizationEnabled');
+            const personalizationName = document.getElementById('personalizationName');
+            const personalizationNameLabel = document.getElementById('personalizationNameLabel');
+            const hexagonStickOption = document.getElementById('hexagonStickOption');
+            const hexagonStick = document.getElementById('hexagonStick');
+            if (personalizationEnabled) personalizationEnabled.checked = false;
+            if (personalizationName) { personalizationName.value = ''; personalizationName.hidden = true; }
+            if (personalizationNameLabel) personalizationNameLabel.hidden = true;
+            if (personalizationBox) personalizationBox.hidden = isNameKeychain;
+            if (keychainNameField) keychainNameField.hidden = !isNameKeychain;
+            if (keychainNameInput) { keychainNameInput.value = ''; keychainNameInput.setCustomValidity(''); }
+            if (hexagonStickOption) hexagonStickOption.hidden = card.getAttribute('data-name') !== 'Hexagon fidget';
+            if (hexagonStick) hexagonStick.checked = false;
             isCurrentlySpiraal = card.hasAttribute('data-is-spiraal');
             
             if (isCurrentlySpiraal) {
@@ -1008,10 +1196,35 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    const personalizationEnabled = document.getElementById('personalizationEnabled');
+    const personalizationNameField = document.getElementById('personalizationName');
+    const personalizationNameLabel = document.getElementById('personalizationNameLabel');
+    if (personalizationEnabled) personalizationEnabled.addEventListener('change', () => {
+        const enabled = personalizationEnabled.checked;
+        personalizationNameField.hidden = !enabled;
+        personalizationNameLabel.hidden = !enabled;
+        if (enabled) personalizationNameField.focus();
+    });
     if (modalAddToCartBtn) {
         modalAddToCartBtn.addEventListener('click', () => {
             const color = modalColorInput ? modalColorInput.value.trim() : '';
-            addToCart(activeProductData.name, activeProductData.price, color);
+            const productName = activeProductData.name;
+            const personalize = productName !== 'Sleutelhanger eigen naam' && document.getElementById('personalizationEnabled')?.checked;
+            const nameField = document.getElementById('personalizationName');
+            const personalizedName = personalize ? (nameField?.value.trim() || '') : '';
+            const engravedNameField = document.getElementById('keychainNameInput');
+            const engravedName = productName === 'Sleutelhanger eigen naam' ? (engravedNameField?.value.trim() || '') : '';
+            if (productName === 'Sleutelhanger eigen naam' && !engravedName) {
+                engravedNameField?.setCustomValidity('Vul de naam voor op de sleutelhanger in.');
+                engravedNameField?.reportValidity();
+                engravedNameField?.focus();
+                return;
+            }
+            if (engravedNameField) engravedNameField.setCustomValidity('');
+            if (personalize && !personalizedName) { nameField?.focus(); return; }
+            const details = { ...(personalizedName ? { personalizedName } : {}), ...(engravedName ? { engravedName } : {}) };
+            if (productName === 'Hexagon fidget' && document.getElementById('hexagonStick')?.checked) details.color = 'Stokje toevoegen';
+            addToCart(productName, activeProductData.price, details.color || color, details);
             stopModalVideos();
             if (detailModal) detailModal.style.display = 'none';
         });
@@ -1019,7 +1232,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (modalShareBtn) {
         modalShareBtn.addEventListener('click', () => {
-            const text = `Hé! Kijk eens naar dit toffe 3D-geprinte product van Printify 3D: *${activeProductData.name}* voor slechts € ${activeProductData.price.toFixed(2).replace('.', ',')}!\n\nBekijk hier de website: https://bit.ly/printify3d`;
+            const text = `Hé! Kijk eens naar dit toffe 3D-geprinte product van Printify 3D: *${activeProductData.name}* voor slechts € ${activeProductData.price.toFixed(2).replace('.', ',')}!\n\nBekijk hier de website: https://bit.ly/printify3dshop`;
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
         });
     }
