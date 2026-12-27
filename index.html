@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Printify 3D - Van idee naar 3D</title>
     <meta name="description" content="Printify 3D - Van idee naar 3D. Unieke 3D-geprinte fidget toys, handige gadgets en maatwerk. Gratis bezorging in gemeente Velsen!">
     <meta property="og:title" content="Printify 3D - Van idee naar 3D">
@@ -29,11 +29,11 @@
                 <a href="#" class="page-link" data-page="info-page">ℹ️ Info & Over ons</a>
             </div>
 
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Navigatiemenu" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="#cartModal" class="cart-nav-link mobile-cart-link">🛒 Winkelwagen (<span id="cartCountMobile">0</span>)</a></li>
@@ -1839,5 +1839,12 @@
             });
         })();
     </script>
-</body>
+<script>
+(()=>{let b=document.getElementById('hamburger'),n=document.getElementById('navLinks');if(!b||!n)return;
+ const sync=()=>b.setAttribute('aria-expanded',String(n.classList.contains('active')));
+ b.addEventListener('click',()=>requestAnimationFrame(sync));n.addEventListener('click',()=>requestAnimationFrame(sync));
+ document.addEventListener('click',()=>requestAnimationFrame(sync));
+})();
+</script></body>
 </html>
+
