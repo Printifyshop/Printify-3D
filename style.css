@@ -1419,3 +1419,37 @@ footer {
 .cart-suggestion[hidden], .cart-recommendations-more[hidden] { display: none !important; }
 .cart-recommendations-more { display:block; margin:.8rem auto 0; padding:.45rem .8rem; border:1px solid #cbd5e1; border-radius:999px; color:#334155; background:#fff; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; }
 .cart-suggestion-in-cart { background:#15803d; cursor:default; }
+
+
+/* Compacte indeling voor telefoon, tablet en liggend gebruik */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img,svg,video{max-width:100%}
+html{ -webkit-text-size-adjust:100%;scroll-padding-top:72px }
+body,.container,.hero-content,.hero-container,.product-info,.plaza-card{min-width:0}
+@media(max-width:900px),(max-height:520px) and (orientation:landscape){
+ .navbar{padding:7px max(10px,env(safe-area-inset-left));min-height:54px;gap:8px}
+ .logo{font-size:clamp(19px,4.5vw,25px)}
+ .hamburger{border:0;background:transparent;padding:7px;min-width:40px;min-height:40px;cursor:pointer}
+ .nav-actions-inline{display:none!important}
+ .nav-links{position:absolute;top:100%;right:7px;width:min(300px,calc(100vw - 14px));max-height:calc(100dvh - 65px);overflow:auto;padding:10px;gap:3px}
+ .nav-links a{padding:8px 10px}
+ .page-section{padding-top:60px}
+ .container{padding:0 12px!important}
+ .hero-section{min-height:0!important;padding:18px 10px!important}
+ .hero-container{flex-direction:column;gap:10px!important;align-items:center;text-align:center}
+ .hero-content h1{font-size:clamp(27px,6vw,43px)!important}
+ .hero-intro{font-size:15px;line-height:1.45}
+ .hero-img{width:auto;max-height:120px!important;max-width:min(180px,55vw)!important}
+ .hero-buttons{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px!important}
+ .hero-buttons .btn{width:auto!important;min-height:38px!important;padding:7px 10px!important;font-size:13px;white-space:normal}
+ .plaza-grid,.custom-print-form,.custom-design-card{grid-template-columns:1fr!important}
+ .product-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
+ .product-card-thumb-container{height:clamp(90px,25vw,170px)!important}
+ .modal-content,.cart-modal-content,.detail-modal-body{max-height:calc(100dvh - 20px);overflow:auto}
+ .pilot-chat,.pilot-assistant{max-width:calc(100vw - 16px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .hero-container{flex-direction:row;text-align:left}.hero-img{max-height:26dvh!important}
+ .hero-buttons{justify-content:flex-start}.hero-section{padding:10px!important}
+}
