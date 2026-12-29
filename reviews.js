@@ -61,6 +61,8 @@ async function loadReviews() {
     const recentContainer = document.getElementById('recentReviewsContainer');
     const modalContainer = document.getElementById('reviewsModalList');
     if (!recentContainer || !modalContainer) return;
+    const reviewsDisplay = document.getElementById('reviewsDisplay');
+    const allReviewsAction = document.getElementById('allReviewsAction');
 
     try {
         const response = await fetch(`${REVIEW_TABLE_URL}?select=id,name,stars,review_text,created_at&approved=eq.true&order=created_at.desc&limit=50`, {
@@ -71,13 +73,19 @@ async function loadReviews() {
         if (!reviews.length) {
             showEmpty(recentContainer, 'Er zijn nog geen reviews.');
             showEmpty(modalContainer, 'Er zijn nog geen reviews.');
+            if (reviewsDisplay) reviewsDisplay.hidden = true;
+            if (allReviewsAction) allReviewsAction.hidden = true;
             return;
         }
+        if (reviewsDisplay) reviewsDisplay.hidden = false;
+        if (allReviewsAction) allReviewsAction.hidden = false;
         recentContainer.replaceChildren(...reviews.slice(0, 3).map(review => renderReviewCard(review)));
         modalContainer.replaceChildren(...reviews.map(review => renderReviewCard(review)));
     } catch (error) {
         showEmpty(recentContainer, 'Reviews laden lukt nu niet. Probeer het later opnieuw.');
         showEmpty(modalContainer, 'Reviews laden lukt nu niet. Probeer het later opnieuw.');
+        if (reviewsDisplay) reviewsDisplay.hidden = true;
+        if (allReviewsAction) allReviewsAction.hidden = true;
     }
 }
 
@@ -97,9 +105,10 @@ async function submitReview(event) {
     const name = nameInput.value.trim();
     const reviewText = textInput.value.trim();
     const stars = Number(starsInput.value);
+    const consent = document.getElementById('reviewConsent')?.checked;
 
-    if (name.length < 1 || name.length > 80 || reviewText.length < 1 || reviewText.length > 1000 || stars < 1 || stars > 5) {
-        setReviewStatus('Controleer je naam, review en aantal sterren.', true);
+    if (name.length < 1 || name.length > 80 || reviewText.length < 1 || reviewText.length > 1000 || stars < 1 || stars > 5 || !consent) {
+        setReviewStatus('Controleer je naam, review, aantal sterren en toestemming.', true);
         return;
     }
 
@@ -109,11 +118,11 @@ async function submitReview(event) {
         const response = await fetch(REVIEW_TABLE_URL, {
             method: 'POST',
             headers: { ...reviewHeaders(), Prefer: 'return=minimal' },
-            body: JSON.stringify({ name, stars, review_text: reviewText, approved: true })
+            body: JSON.stringify({ name, stars, review_text: reviewText, approved: false })
         });
         if (!response.ok) throw new Error('Review versturen is mislukt.');
         event.currentTarget.reset();
-        setReviewStatus('Bedankt! Je review staat meteen op de website.');
+        setReviewStatus('Bedankt! Je review is ontvangen en verschijnt na controle als die wordt goedgekeurd.');
         await loadReviews();
     } catch (error) {
         setReviewStatus('Versturen lukte niet. Probeer het later opnieuw.', true);
@@ -184,7 +193,7 @@ async function renderAdminReviews(reviews = null) {
         const pending = reviews.filter(review => !review.approved);
         const approved = reviews.filter(review => review.approved);
         if (adminList) {
-            if (!pending.length) showEmpty(adminList, 'Nieuwe reviews verschijnen direct. Verwijderen kan in de lijst hieronder.');
+            if (!pending.length) showEmpty(adminList, 'Er zijn geen reviews die op goedkeuring wachten.');
             else adminList.replaceChildren(...pending.map(review => renderReviewCard(review, true, true)));
         }
         const approvedContainer = document.getElementById('reviewsModalList');
@@ -250,6 +259,11 @@ function initReviewSystem() {
         if (event.key === 'Enter') verifyAdminCode();
     });
     loadReviews();
+    if (new URLSearchParams(window.location.search).get('reviews') === 'manage') {
+        const modal = document.getElementById('reviewsModal');
+        if (modal) { modal.style.display = 'flex'; modal.classList.add('active'); }
+        if (panel) panel.hidden = false;
+    }
     // Update reviews for visitors who already have the page open.
     window.setInterval(() => {
         if (currentAdminCode) renderAdminReviews();
