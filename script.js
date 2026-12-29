@@ -1,3 +1,6 @@
+// Printify 3D Web3Forms form key (public browser key).
+window.PRINTIFY_WEB3FORMS_ACCESS_KEY = window.PRINTIFY_WEB3FORMS_ACCESS_KEY || 'c89846df-5e62-4468-b7d6-a37eee08d5f1';
+
 document.addEventListener('DOMContentLoaded', function () {
     // ==========================================
     // 1. MOBIEL MENU & PAGINA NAVIGATIE
@@ -52,26 +55,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const bubble = document.createElement('p'); bubble.className = `pilot-message pilot-${kind}`; bubble.textContent = text; pilotMessages.appendChild(bubble); pilotMessages.scrollTop = pilotMessages.scrollHeight;
     }
     function answerPilot(question) {
-        const q = question.toLowerCase();
-        const cards = [...document.querySelectorAll('.product-card[data-name]')].filter(card => !card.classList.contains('custom-design-card'));
-        const match = cards.find(card => q.includes(card.dataset.name.toLowerCase()));
-        if (match) return `${match.dataset.name} kost € ${Number(match.dataset.price).toFixed(2).replace('.', ',')}. ${match.dataset.desc} Klik op de productkaart voor foto's, opties en personalisatie (+ € 1,00).`;
-        if (/personal|naam/.test(q)) return 'Open de productdetails en vink “Personaliseer dit product met een naam” aan. Dat kost € 1,00 extra; de prijs op de productkaart is de basisprijs.';
-        if (/bestel|winkelwagen|verzend|bezorg/.test(q)) return 'Klik op In winkelwagen en daarna op je winkelwagen om je bestelling af te ronden. Bezorging in gemeente Velsen is gratis; buiten Velsen kost het € 4,00.';
-        if (/prijs|kost|euro|goedkoop/.test(q)) return 'Noem de productnaam, dan zoek ik de basisprijs voor je op. Een naam toevoegen kost € 1,00 extra.';
-        if (/cadeau|idee|aanraad|zoek|nodig|leuk/.test(q)) {
-            const item = /kat|poes/.test(q) ? cards.find(c => /kattenbal|kattenvoer puzzel/i.test(c.dataset.name)) : /telefoon|bureau|kabel/.test(q) ? cards.find(c => /telefoonhouder 2.0|kabel organizer/i.test(c.dataset.name)) : cards.find(c => /hexagon fidget|flexi draak|kattenbal/i.test(c.dataset.name));
-            if (item) return `Misschien past ${item.dataset.name} bij je: € ${Number(item.dataset.price).toFixed(2).replace('.', ',')}. ${item.dataset.desc} Open de kaart voor alle opties.`;
-        }
-        if (/3d|print|filament|pla|materiaal/.test(q)) return 'We maken onze producten met 3D-printers en filament. In Plaza vind je een quiz en weetjes. Wat wil je graag weten of maken?';
-        if (/hallo|hoi|hey|goedemorgen|goedenavond/.test(q)) return 'Hoi! Zoek je een product, wil je weten hoe bestellen werkt, of heb je een eigen idee?';
-        return `Ik denk met je mee over “${question.slice(0, 120)}”. Vertel wat je zoekt of voor wie het product is; dan geef ik een productidee of zoek ik informatie op. Voor een vraag die ik niet kan beantwoorden kun je mailen naar printify3dbedrijf@gmail.com.`;
+        return window.printifyPilotAnswer(question);
     }
     pilotToggle.addEventListener('click', () => setPilotChatOpen(pilotPanel.hidden));
     pilotClose.addEventListener('click', () => setPilotChatOpen(false));
     pilotForm.addEventListener('submit', event => {
         event.preventDefault(); const input = document.getElementById('pilotChatInput'); const q = input.value.trim(); if (!q) return;
-        appendPilotMessage(q, 'user'); appendPilotMessage(answerPilot(q), 'bot'); input.value = '';
+        appendPilotMessage(q, 'user');
+        const navigationReply = window.printifyAssistantNavigate?.(q);
+        appendPilotMessage(navigationReply || answerPilot(q), 'bot');
+        input.value = '';
     });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !pilotPanel.hidden) setPilotChatOpen(false); });
 
@@ -224,8 +217,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         function showBestScore() {
             let best = 0;
-            try { best = Math.max(0, Math.min(20, Number(localStorage.getItem('printify_plaza_best')) || 0)); } catch (error) {}
+            let hasPlayed = false;
+            try {
+                const savedBest = localStorage.getItem('printify_plaza_best');
+                hasPlayed = savedBest !== null;
+                if (hasPlayed) best = Math.max(0, Math.min(20, Number(savedBest) || 0));
+            } catch (error) {}
             bestLabel.textContent = '🏆 Topscore: ' + best + ' / 20';
+            bestLabel.hidden = !hasPlayed;
         }
         function startRound() {
             let availableQuestions = questionBank.filter(function (item) { return !previousRound.has(item.question); });
@@ -291,8 +290,9 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('plazaFinalScore').textContent = score + ' / 20 goed';
             document.getElementById('plazaResultMessage').textContent = score === 20 ? 'Perfecte score! Jij bent een echte 3D-kenner.' : score >= 15 ? 'Geweldig gedaan! Je weet al veel van 3D-printen.' : score >= 10 ? 'Goed bezig! Nog een ronde en je leert weer iets nieuws.' : 'Leuke start! Speel nog een ronde en ontdek meer.';
             try {
-                const oldBest = Number(localStorage.getItem('printify_plaza_best')) || 0;
-                if (score > oldBest) localStorage.setItem('printify_plaza_best', String(score));
+                const savedBest = localStorage.getItem('printify_plaza_best');
+                const oldBest = Number(savedBest) || 0;
+                if (savedBest === null || score > oldBest) localStorage.setItem('printify_plaza_best', String(score));
             } catch (error) {}
             showBestScore();
         }
@@ -344,6 +344,90 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchInput');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const categorySections = document.querySelectorAll('.category-section');
+    const productSort = document.getElementById('productSort');
+    document.querySelectorAll('[data-featured]').forEach(button => {
+        button.addEventListener('click', () => {
+            const card = [...document.querySelectorAll('.product-card')].find(item => item.dataset.name === button.dataset.featured);
+            if (!card) return;
+            if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
+            document.querySelector('.filter-btn[data-filter="all"]')?.click();
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.querySelector('button')?.focus({ preventScroll: true });
+        });
+    });
+
+
+    document.querySelectorAll('.category-section .product-grid').forEach(grid => {
+        [...grid.children].forEach((card, index) => { card.dataset.originalOrder = String(index); });
+    });
+    productSort?.addEventListener('change', () => {
+        document.querySelectorAll('.category-section .product-grid').forEach(grid => {
+            const cards = [...grid.children];
+            cards.sort((a, b) => {
+                if (a.classList.contains('custom-design-card')) return 1;
+                if (b.classList.contains('custom-design-card')) return -1;
+                if (productSort.value === 'recommended') return Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder);
+                const difference = Number(a.dataset.price) - Number(b.dataset.price);
+                return productSort.value === 'price-desc' ? -difference : difference;
+            });
+            grid.append(...cards);
+        });
+    });
+
+    const productUses = {
+        'Donut fidget': 'Een klein friemelspeeltje voor je handen tijdens een rustig moment.',
+        'Fidget bal': 'Knijp en beweeg hem tijdens een pauze of onderweg.',
+        'Fidget spinner': 'Draai hem rond als korte friemelpauze.',
+        'Gyro ring': 'Draai de ringen voor een klein bewegend bureauspeeltje.',
+        'Hexagon fidget': 'Draai het zeshoekige onderdeel; het stokje is optioneel.',
+        'Infinity cube': 'Vouw de schakels om en om voor een compact friemelmoment.',
+        'Joy fidget': 'Een klein vrolijk friemelspeeltje voor thuis of onderweg.',
+        'Klik fidget': 'Druk op de onderdelen voor een voelbare klik.',
+        'Multi fidget': 'Een compacte fidget met meerdere manieren om te bewegen.',
+        'Rol fidget': 'Rol hem over een vlakke tafel of in je hand.',
+        'Schakel fidget': 'Beweeg de schakels voor een soepel friemelmoment.',
+        'Spiraal fidget (Groot)': 'Bekijk de maatopties groot, middel en klein op de productkaart.',
+        'Switch': 'Een klein schakelaarvormig bureauspeeltje om mee te friemelen.',
+        'Tandwiel fidget': 'Draai aan de tandwielen en zie hoe ze in elkaar grijpen.',
+        'Alles houder': 'Zet kleine bureauaccessoires bij elkaar op je werkplek.',
+        'Blik opener': 'Een compact hulpmiddel om het lipje van een blikje op te tillen.',
+        'Haarborstel schoonmaker': 'Haal losse haren uit de borstelharen na het borstelen.',
+        'Kaartendoos': 'Bewaar speelkaarten bij elkaar en bescherm ze tegen stof.',
+        'Kaartenhouder': 'Zet je kaarten rechtop neer tijdens een spel.',
+        'Kabel houder': 'Klem een losse kabel vast aan je bureau.',
+        'Kabel organizer': 'Houd meerdere kabels bij elkaar op of naast je bureau.',
+        'Mand': 'Bewaar kleine spullen overzichtelijk op je bureau.',
+        'Opladende telefoonhouder': 'Zet je telefoon neer terwijl je hem oplaadt.',
+        'Pennenbak': 'Bewaar pennen en stiften bij elkaar op je bureau.',
+        'Tandpasta squeezer': 'Rol de tube op om tandpasta naar de opening te duwen.',
+        'Telefoonhouder': 'Zet je smartphone rechtop op een vlakke ondergrond.',
+        'Vingerstokjes': 'Voorlopig niet verkrijgbaar voor voedselcontact.',
+        'Zak klip': 'Sluit een geopende zak snacks met de clip.',
+        'Boot': 'Een klein 3D-printmodel om neer te zetten als decoratie.',
+        'Dino sleutelhanger': 'Hang de flexibele dino aan je sleutelbos of tas.',
+        'Flexi draak': 'Een beweegbaar draakfiguurtje om neer te zetten of mee te spelen.',
+        'Flexi mat': 'Een buigzaam schakelpaneel om te bewegen of neer te leggen.',
+        'Flexi octopus': 'Beweeg de losse tentakels van dit kleine figuurtje.',
+        'Flexi slang': 'Buig de schakels om de slang in een andere vorm te leggen.',
+        'Flexi sleutelhanger': 'Een beweegbare sleutelhanger voor aan je tas of sleutelbos.',
+        'Haai sleutelhanger': 'Een haai-ontwerp voor aan je tas of sleutelbos.',
+        'Infinity cube 2.0': 'Een vernieuwde vouwkubus om mee te friemelen.',
+        'Stretchy poes': 'Rek en beweeg de flexibele kattenfiguur voorzichtig.',
+        'Telefoonhouder 2.0': 'Zet je telefoon neer om handsfree naar het scherm te kijken.',
+        'Zeephouder': 'Laat een stuk zeep op het open oppervlak liggen zodat water weg kan lopen.',
+        'Sleutelhanger eigen naam': 'Een persoonlijke sleutelhanger met de naam die je bij bestelling invult.',
+        'Kattenbal': 'Een licht speelballetje voor een kat; gebruik onder toezicht.',
+        'Vogelvoederbak': 'Een kleine voederbak voor buitenvogels; zet hem op een geschikte plek.',
+        'Kattenvoer puzzel': 'Verstop een paar brokjes zodat je kat ze spelenderwijs kan zoeken.',
+        'Hondenpoepzakjeshouder': 'Neem een rol zakjes mee aan de lijn of tas.'
+    };
+    document.querySelectorAll('.product-card[data-name]:not(.custom-design-card)').forEach(card => {
+        const name = card.dataset.name;
+        const description = card.querySelector('.product-info p');
+        if (!description || !productUses[name]) return;
+        description.textContent = `${description.textContent.trim()} ${productUses[name]} PLA-print: niet in de vaatwasser.`;
+        card.dataset.desc = `${card.dataset.desc || ''} ${productUses[name]} Gemaakt van PLA; niet in de vaatwasser.`.trim();
+    });
 
     let currentFilter = 'all';
     let searchQuery = '';
@@ -427,6 +511,21 @@ document.addEventListener('DOMContentLoaded', function () {
             modalProductTitle.textContent = name;
             modalProductPrice.textContent = `€ ${price.toFixed(2).replace('.', ',')}`;
             modalProductDesc.textContent = desc;
+            const productSafety = document.getElementById('modalProductSafety');
+            if (productSafety) {
+                productSafety.textContent = card.querySelector('.product-safety')?.textContent.trim() || '';
+                productSafety.hidden = !productSafety.textContent;
+            }
+            if (modalAddToCartBtn) {
+                modalAddToCartBtn.disabled = card.dataset.unavailable === 'true';
+                modalAddToCartBtn.textContent = modalAddToCartBtn.disabled ? 'Voorlopig niet verkrijgbaar' : '🛒 In winkelwagen';
+            }
+            const safety = document.getElementById('modalProductSafety');
+            if (safety) {
+                safety.textContent = card.querySelector('.product-safety')?.textContent.trim() || '';
+                safety.hidden = !safety.textContent;
+            }
+
             modalCategoryTag.textContent = categoryTag ? categoryTag.textContent : '';
             if (modalColorInput) modalColorInput.value = '';
 
@@ -625,6 +724,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const checkoutForm = document.getElementById('checkoutForm');
     const cartCheckoutActions = document.getElementById('cartCheckoutActions');
 
+    function openCart() {
+        if (!cartModal) return;
+        cartModal.style.display = 'flex';
+        cartModal.classList.add('active');
+        cartModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCartModal() {
+        if (!cartModal) return;
+        cartModal.style.display = 'none';
+        cartModal.classList.remove('active');
+        cartModal.setAttribute('aria-hidden', 'true');
+    }
+
     function syncCartStorage() {
         window.cart = cart;
         try {
@@ -633,6 +746,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) {}
     }
 
+    window.refreshPrintifyCart = () => updateCartUI();
     function updateCartUI() {
         syncCartStorage();
         const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -792,6 +906,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     function addToCart(name, price, color = '', details = {}) {
+        if ([...document.querySelectorAll('.product-card')].some(card => card.dataset.name === name && card.dataset.unavailable === 'true')) return;
         const customDesignUrl = details.type === 'custom-design' ? normalizeDesignUrl(details.designUrl) : '';
         const personalizedName = name === 'Sleutelhanger eigen naam' ? '' : (typeof details.personalizedName === 'string' ? details.personalizedName.trim().slice(0, 20) : '');
         const engravedName = name === 'Sleutelhanger eigen naam' && typeof details.engravedName === 'string' ? details.engravedName.trim().slice(0, 20) : '';
@@ -827,7 +942,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (goToCartBtn) {
         goToCartBtn.addEventListener('click', () => {
             if (cartChoiceModal) cartChoiceModal.style.display = 'none';
-            if (cartModal) cartModal.style.display = 'flex';
+            openCart();
         });
     }
 
@@ -846,15 +961,25 @@ document.addEventListener('DOMContentLoaded', function () {
     if (cartBtn) {
         cartBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            if (cartModal) cartModal.style.display = 'flex';
+            openCart();
         });
     }
+    document.addEventListener('click', event => {
+        const cartLink = event.target.closest('a[href="#cartModal"], .cart-nav-link');
+        if (!cartLink) return;
+        event.preventDefault();
+        openCart();
+    });
     if (closeCart) {
         closeCart.addEventListener('click', () => {
-            if (cartModal) cartModal.style.display = 'none';
+            closeCartModal();
         });
     }
 
+    document.querySelectorAll('.product-card[data-unavailable="true"] .add-to-cart-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.textContent = 'Voorlopig niet verkrijgbaar';
+    });
     document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -922,6 +1047,14 @@ document.addEventListener('DOMContentLoaded', function () {
     let isCurrentlySpiraal = false;
 
     document.querySelectorAll('.product-card').forEach(card => {
+        if (card.querySelector('.product-safety')) {
+            const detailsButton = document.createElement('button');
+            detailsButton.type = 'button';
+            detailsButton.className = 'product-details-link';
+            detailsButton.textContent = 'Bekijk details';
+            detailsButton.addEventListener('click', event => { event.stopPropagation(); card.click(); });
+            card.querySelector('.product-info')?.appendChild(detailsButton);
+        }
         card.addEventListener('click', (e) => {
             if (card.classList.contains('custom-design-card')) return;
             if (e.target.closest('.stop-modal-propagation') || e.target.closest('button') || e.target.closest('select') || e.target.closest('.card-slider-arrow')) return;
@@ -964,6 +1097,15 @@ document.addEventListener('DOMContentLoaded', function () {
             modalProductTitle.textContent = name;
             modalProductPrice.textContent = `€ ${price.toFixed(2).replace('.', ',')}`;
             modalProductDesc.textContent = desc;
+            const productSafety = document.getElementById('modalProductSafety');
+            if (productSafety) {
+                productSafety.textContent = card.querySelector('.product-safety')?.textContent.trim() || '';
+                productSafety.hidden = !productSafety.textContent;
+            }
+            if (modalAddToCartBtn) {
+                modalAddToCartBtn.disabled = card.dataset.unavailable === 'true';
+                modalAddToCartBtn.textContent = modalAddToCartBtn.disabled ? 'Voorlopig niet verkrijgbaar' : '🛒 In winkelwagen';
+            }
             modalCategoryTag.textContent = category;
             if (modalColorInput) modalColorInput.value = '';
 
@@ -1274,7 +1416,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Modal vensters sluiten bij klikken op achtergrond
     window.addEventListener('click', (e) => {
-        if (e.target === cartModal) cartModal.style.display = 'none';
+        if (e.target === cartModal) closeCartModal();
         if (e.target === detailModal) {
             stopModalVideos();
             detailModal.style.display = 'none';
