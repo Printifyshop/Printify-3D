@@ -29,7 +29,7 @@
                 <a href="#" class="page-link" data-page="info-page">ℹ️ Info & Over ons</a>
             </div>
 
-            <button type="button" class="hamburger" id="hamburger" aria-label="Navigatiemenu" aria-expanded="false" aria-controls="navLinks">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Navigatiemenu" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -86,6 +86,13 @@
                     <div class="search-container">
                         <input type="text" id="searchInput" placeholder="🔍 Zoek naar een product...">
                     </div>
+                    <label class="sort-products" for="productSort">Sorteren:
+                        <select id="productSort">
+                            <option value="recommended">Aanbevolen</option>
+                            <option value="price-asc">Prijs: laag naar hoog</option>
+                            <option value="price-desc">Prijs: hoog naar laag</option>
+                        </select>
+                    </label>
                     <div class="filter-buttons">
                         <button class="filter-btn active" data-filter="all">Alles</button>
                         <button class="filter-btn" data-filter="fidget">Fidgets</button>
@@ -94,6 +101,13 @@
                     </div>
                 </div>
                 
+                <nav class="featured-products" aria-label="Uitgelichte producten">
+                  <strong>Populair om te ontdekken</strong>
+                  <small>Onze selectie, zonder verkoopranglijst.</small>
+                  <div><button type="button" data-featured="Infinity cube">Infinity cube</button>
+                  <button type="button" data-featured="Telefoonhouder">Telefoonhouder</button>
+                  <button type="button" data-featured="Flexi draak">Flexi draak</button></div>
+                </nav>
                 <!-- CATEGORIE 1: FIDGETS -->
                 <div class="category-section" data-category-group="fidget">
                     <div class="category-header-title">
@@ -102,7 +116,7 @@
                     <div class="product-grid">
                         
                         <!-- Donut fidget -->
-                        <div class="product-card" data-name="Donut fidget" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/donut-fidget.jpg" data-desc="Leuke donut-vormige fidget toy om mee te spelen.">
+                        <div class="product-card" data-name="Donut fidget" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/donut-fidget.jpg" data-desc="Leuke donut-vormige fidget toy om mee te spelen."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/donut-fidget.jpg" alt="Donut fidget">
                             </div>
@@ -118,7 +132,7 @@
                         </div>
 
                         <!-- Fidget bal -->
-                        <div class="product-card" data-name="Fidget bal" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/fidget-bal.jpg" data-desc="Draaibare en flexibel beweegbare bal.">
+                        <div class="product-card" data-name="Fidget bal" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/fidget-bal.jpg" data-desc="Draaibare en flexibel beweegbare bal."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/fidget-bal.jpg" alt="Fidget bal">
                             </div>
@@ -134,7 +148,7 @@
                         </div>
 
                         <!-- Fidget spinner -->
-                        <div class="product-card" data-name="Fidget spinner" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/fidget-spinner.jpg" data-desc="Klassieke en extreem soepel draaiende spinner.">
+                        <div class="product-card" data-name="Fidget spinner" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/fidget-spinner.jpg" data-desc="Klassieke en extreem soepel draaiende spinner."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/fidget-spinner.jpg" alt="Fidget spinner">
                             </div>
@@ -150,7 +164,7 @@
                         </div>
 
                         <!-- Gyro ring -->
-                        <div class="product-card" data-name="Gyro ring" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/gyro-ring.jpg" data-desc="Roterende in elkaar draaiende gyroscoop ringen.">
+                        <div class="product-card" data-name="Gyro ring" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/gyro-ring.jpg" data-desc="Roterende in elkaar draaiende gyroscoop ringen."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/gyro-ring.jpg" alt="Gyro ring">
                             </div>
@@ -166,7 +180,7 @@
                         </div>
 
                         <!-- Hexagon fidget -->
-                        <div class="product-card" data-name="Hexagon fidget" data-price="2.00" data-category="fidget" data-has-stick="true" data-img="fotos/web-fotos/hexagon-fidget.jpg, fotos/web-fotos/hexagon-fidget-met-stok.jpg" data-desc="Zeskantige fidget toy met unieke draaibeweging. Het stokje is een optie zonder meerprijs.">
+                        <div class="product-card" data-name="Hexagon fidget" data-price="2.00" data-category="fidget" data-has-stick="true" data-img="fotos/web-fotos/hexagon-fidget.jpg, fotos/web-fotos/hexagon-fidget-met-stok.jpg" data-desc="Zeskantige fidget toy met unieke draaibeweging. Het stokje is een optie zonder meerprijs."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/hexagon-fidget.jpg" alt="Hexagon fidget">
                             </div>
@@ -182,7 +196,7 @@
                         </div>
 
                         <!-- Infinity cube -->
-                        <div class="product-card" data-name="Infinity cube" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/infinity-cube.jpg, fotos/web-fotos/infinity-cube-2.jpg" data-desc="Eindeloos opvouwbare kubus voor ontspanning.">
+                        <div class="product-card" data-name="Infinity cube" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/infinity-cube.jpg, fotos/web-fotos/infinity-cube-2.jpg" data-desc="Eindeloos opvouwbare kubus voor ontspanning."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/infinity-cube.jpg" alt="Infinity cube">
                             </div>
@@ -198,7 +212,7 @@
                         </div>
 
                         <!-- Joy fidget -->
-                        <div class="product-card" data-name="Joy fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/joy-fidget.jpg" data-desc="Vrolijke en fijne fidget toy.">
+                        <div class="product-card" data-name="Joy fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/joy-fidget.jpg" data-desc="Vrolijke en fijne fidget toy."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/joy-fidget.jpg" alt="Joy fidget">
                             </div>
@@ -214,7 +228,7 @@
                         </div>
 
                         <!-- Klik fidget -->
-                        <div class="product-card" data-name="Klik fidget" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/klik-fidget.jpg" data-desc="Fidget met een fijne en bevredigende klik.">
+                        <div class="product-card" data-name="Klik fidget" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/klik-fidget.jpg" data-desc="Fidget met een fijne en bevredigende klik."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/klik-fidget.jpg" alt="Klik fidget">
                             </div>
@@ -230,7 +244,7 @@
                         </div>
 
                         <!-- Multi fidget -->
-                        <div class="product-card" data-name="Multi fidget" data-price="3.00" data-category="fidget" data-img="fotos/web-fotos/multi-fidget.jpg" data-desc="Veelzijdige fidget met meerdere functies.">
+                        <div class="product-card" data-name="Multi fidget" data-price="3.00" data-category="fidget" data-img="fotos/web-fotos/multi-fidget.jpg" data-desc="Veelzijdige fidget met meerdere functies."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/multi-fidget.jpg" alt="Multi fidget">
                             </div>
@@ -246,7 +260,7 @@
                         </div>
 
                         <!-- Rol fidget -->
-                        <div class="product-card" data-name="Rol fidget" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/rol-fidget.jpg" data-video="fotos/web-fotos/rol-fidget.mp4" data-desc="Soepel en rustgevend rollend speelgoed. Inclusief video!">
+                        <div class="product-card" data-name="Rol fidget" data-price="2.00" data-category="fidget" data-img="fotos/web-fotos/rol-fidget.jpg" data-video="fotos/web-fotos/rol-fidget.mp4" data-desc="Soepel en rustgevend rollend speelgoed. Inclusief video!"><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <button class="card-video-btn" type="button" data-video-target="Rol fidget" title="Bekijk video direct">
                                     <span class="play-icon">▶</span> Bekijk video
@@ -265,7 +279,7 @@
                         </div>
 
                         <!-- Schakel fidget -->
-                        <div class="product-card" data-name="Schakel fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/schakel-fidget.jpg, fotos/web-fotos/schakel-fidget-2.jpg, fotos/web-fotos/schakel-fidget-3.jpg" data-desc="Soepel schakelende en rustgevende fidget toy.">
+                        <div class="product-card" data-name="Schakel fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/schakel-fidget.jpg, fotos/web-fotos/schakel-fidget-2.jpg, fotos/web-fotos/schakel-fidget-3.jpg" data-desc="Soepel schakelende en rustgevende fidget toy."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/schakel-fidget.jpg" alt="Schakel fidget">
                             </div>
@@ -281,7 +295,7 @@
                         </div>
 
                         <!-- Spiraal fidget -->
-                        <div class="product-card" id="spiraalCard" data-is-spiraal="true" data-name="Spiraal fidget (Groot)" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/spiraal-fidget-groot.jpg" data-desc="Optische spiraal fidget met tof effect. Beschikbaar in Groot (€ 2,50), Middel (€ 1,50) en Klein (€ 0,50).">
+                        <div class="product-card" id="spiraalCard" data-is-spiraal="true" data-name="Spiraal fidget (Groot)" data-price="2.50" data-category="fidget" data-img="fotos/web-fotos/spiraal-fidget-groot.jpg" data-desc="Optische spiraal fidget met tof effect. Beschikbaar in Groot (€ 2,50), Middel (€ 1,50) en Klein (€ 0,50)."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/spiraal-fidget-groot.jpg" alt="Spiraal fidget">
                             </div>
@@ -307,7 +321,7 @@
                         </div>
 
                         <!-- Switch -->
-                        <div class="product-card" data-name="Switch" data-price="0.50" data-category="fidget" data-img="fotos/web-fotos/switch.jpg" data-desc="Compacte schakelaar fidget toy.">
+                        <div class="product-card" data-name="Switch" data-price="0.50" data-category="fidget" data-img="fotos/web-fotos/switch.jpg" data-desc="Compacte schakelaar fidget toy."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/switch.jpg" alt="Switch">
                             </div>
@@ -323,7 +337,7 @@
                         </div>
 
                         <!-- Tandwiel fidget -->
-                        <div class="product-card" data-name="Tandwiel fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/tandwiel-fidget.jpg" data-desc="Soepel in elkaar grijpende draaiende tandwielen.">
+                        <div class="product-card" data-name="Tandwiel fidget" data-price="1.50" data-category="fidget" data-img="fotos/web-fotos/tandwiel-fidget.jpg" data-desc="Soepel in elkaar grijpende draaiende tandwielen."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/tandwiel-fidget.jpg" alt="Tandwiel fidget">
                             </div>
@@ -541,7 +555,7 @@
                         </div>
 
                         <!-- Vingerstokjes -->
-                        <div class="product-card" data-name="Vingerstokjes" data-price="1.50" data-category="gadget" data-img="fotos/web-fotos/vingerstokjes.jpg, fotos/web-fotos/vingerstokjes-2.jpg" data-desc="Eet snacks zonder vuile vingers te krijgen tijdens het gamen.">
+                        <div class="product-card" data-unavailable="true" data-name="Vingerstokjes" data-price="1.50" data-category="gadget" data-img="fotos/web-fotos/vingerstokjes.jpg, fotos/web-fotos/vingerstokjes-2.jpg" data-desc="Voorlopig niet verkrijgbaar voor voedselcontact.">
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/vingerstokjes.jpg" alt="Vingerstokjes">
                             </div>
@@ -549,7 +563,7 @@
                                 <span class="category-tag">Gadget</span>
                                 <h3>Vingerstokjes</h3>
                                 <span class="product-price">€ 1,50</span>
-                                <p>Handige eetstokjes voor aan je vingers.</p>
+                                <p>Alleen voor gebruik buiten direct voedselcontact. Niet te koop voor gebruik met voedsel zolang voedselcontactgeschiktheid niet is aangetoond.</p>
                                 <div class="product-action-btns">
                                     <button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button>
                                 </div>
@@ -602,7 +616,7 @@
                         </div>
 
                         <!-- Dino sleutelhanger -->
-                        <div class="product-card" data-name="Dino sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/dino-sleutelhanger.jpg" data-desc="Toffe 3D-geprinte dino sleutelhanger.">
+                        <div class="product-card" data-name="Dino sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/dino-sleutelhanger.jpg" data-desc="Toffe 3D-geprinte dino sleutelhanger."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/dino-sleutelhanger.jpg" alt="Dino sleutelhanger">
                             </div>
@@ -618,7 +632,7 @@
                         </div>
 
                         <!-- Flexi draak -->
-                        <div class="product-card" data-name="Flexi draak" data-price="2.50" data-category="overig" data-img="fotos/web-fotos/flexi-draak.jpg" data-desc="Flexibele en volledig beweegbare 3D-draak.">
+                        <div class="product-card" data-name="Flexi draak" data-price="2.50" data-category="overig" data-img="fotos/web-fotos/flexi-draak.jpg" data-desc="Flexibele en volledig beweegbare 3D-draak."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/flexi-draak.jpg" alt="Flexi draak">
                             </div>
@@ -634,9 +648,9 @@
                         </div>
 
                         <!-- Flexi mat -->
-                        <div class="product-card" data-name="Flexi mat" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/flexi-mat.jpg" data-desc="Fijne soepele mat met flexibele schakels.">
+                        <div class="product-card" data-name="Flexi mat" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/flexi-mat.webp" data-desc="Fijne soepele mat met flexibele schakels.">
                             <div class="product-card-thumb-container">
-                                <img src="fotos/web-fotos/flexi-mat.jpg" alt="Flexi mat">
+                                <img src="fotos/web-fotos/flexi-mat.webp" alt="Flexi mat">
                             </div>
                             <div class="product-info">
                                 <span class="category-tag">Overig</span>
@@ -682,7 +696,7 @@
                         </div>
 
                         <!-- Flexi sleutelhanger -->
-                        <div class="product-card" data-name="Flexi sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/flexi-sleutelhanger.jpg" data-desc="Flexibele beweegbare sleutelhanger.">
+                        <div class="product-card" data-name="Flexi sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/flexi-sleutelhanger.jpg" data-desc="Flexibele beweegbare sleutelhanger."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/flexi-sleutelhanger.jpg" alt="Flexi sleutelhanger">
                             </div>
@@ -698,7 +712,7 @@
                         </div>
 
                         <!-- Haai sleutelhanger -->
-                        <div class="product-card" data-name="Haai sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/haai-sleutelhanger.jpg" data-desc="Stoere 3D-geprinte haai sleutelhanger.">
+                        <div class="product-card" data-name="Haai sleutelhanger" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/haai-sleutelhanger.jpg" data-desc="Stoere 3D-geprinte haai sleutelhanger."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container">
                                 <img src="fotos/web-fotos/haai-sleutelhanger.jpg" alt="Haai sleutelhanger">
                             </div>
@@ -716,7 +730,7 @@
                         <!-- Infinity cube 2.0 -->
                         <div class="product-card" data-name="Infinity cube 2.0" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/infinity-cube-2.0.jpg" data-desc="Vernieuwde versie van de populaire infinity cube.">
                             <div class="product-card-thumb-container">
-                                <img src="fotos/web-fotos/infinity-cube-2.0.jpg" alt="Infinity cube 2.0">
+                                <img src="fotos/web-fotos/infinity-cube-2.0.jpg" alt="Infinity cube 2.0"><span class="product-ribbon">Populair</span>
                             </div>
                             <div class="product-info">
                                 <span class="category-tag">Overig</span>
@@ -745,37 +759,37 @@
                             </div>
                         </div>
 
-                        <div class="product-card" data-name="Telefoonhouder 2.0" data-price="2.00" data-category="gadget" data-img="fotos/web-fotos/telefoonhouder-2.0.jpg" data-desc="Vernieuwde telefoonhouder 2.0.">
+                        <div class="product-card" data-name="Telefoonhouder 2.0" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/telefoonhouder-2.0.jpg" data-desc="Vernieuwde telefoonhouder 2.0.">
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/telefoonhouder-2.0.jpg" alt="Telefoonhouder 2.0" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Gadget</span><h3>Telefoonhouder 2.0</h3><span class="product-price">€ 2,00</span><p>Compacte telefoonstandaard.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Zeephouder" data-price="2.00" data-category="gadget" data-img="fotos/web-fotos/zeep-houder-2.jpg" data-desc="Zeephouder met open ontwerp zodat water weg kan lopen.">
+                        <div class="product-card" data-name="Zeephouder" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/zeep-houder-2.jpg" data-desc="Zeephouder met open ontwerp zodat water weg kan lopen.">
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/zeep-houder-2.jpg" alt="Zeephouder" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Gadget</span><h3>Zeephouder</h3><span class="product-price">€ 2,00</span><p>Handige zeephouder.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Sleutelhanger eigen naam" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/sleutelhanger-met-eigen-naam.jpg" data-desc="Sleutelhanger met jouw naam. De naam is inbegrepen bij de prijs van € 1,50.">
+                        <div class="product-card" data-name="Sleutelhanger eigen naam" data-price="1.50" data-category="overig" data-img="fotos/web-fotos/sleutelhanger-met-eigen-naam.jpg" data-desc="Sleutelhanger met jouw naam. De naam is inbegrepen bij de prijs van € 1,50."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Bevat mogelijk kleine onderdelen. Buiten bereik van jonge kinderen houden. Controleer op breuk en scherpe randen. Gebruik alleen als het product geschikt is voor de leeftijd en het gebruik.</p>
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/sleutelhanger-met-eigen-naam.jpg" alt="Sleutelhanger eigen naam" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Overig</span><h3>Sleutelhanger eigen naam</h3><span class="product-price">€ 1,50</span><p>€ 1,50 inclusief de naam. Vul je naam in wanneer je dit product kiest.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Kattenbal" data-price="1.00" data-category="overig" data-img="fotos/web-fotos/kattenbal.jpg" data-desc="Speelbal voor katten.">
+                        <div class="product-card" data-name="Kattenbal" data-price="1.00" data-category="overig" data-img="fotos/web-fotos/kattenbal.jpg" data-desc="Speelbal voor katten."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Voor dieren: gebruik onder toezicht, controleer op scherpe randen en losse delen en verwijder bij slijtage. Voor voercontact is geschikte materiaal- en procesbeoordeling nodig.</p>
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/kattenbal.jpg" alt="Kattenbal" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Overig</span><h3>Kattenbal</h3><span class="product-price">€ 1,00</span><p>Licht speeltje voor katten.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Vogelvoederbak" data-price="2.50" data-category="overig" data-img="fotos/web-fotos/vogelvoederbak.jpg" data-desc="3D-geprinte vogelvoederbak.">
+                        <div class="product-card" data-name="Vogelvoederbak" data-price="2.50" data-category="overig" data-img="fotos/web-fotos/vogelvoederbak.jpg" data-desc="3D-geprinte vogelvoederbak."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Voor dieren: gebruik onder toezicht, controleer op scherpe randen en losse delen en verwijder bij slijtage. Voor voercontact is geschikte materiaal- en procesbeoordeling nodig.</p>
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/vogelvoederbak.jpg" alt="Vogelvoederbak" loading="lazy"></div>
-                            <div class="product-info"><span class="category-tag">Overig</span><h3>Vogelvoederbak</h3><span class="product-price">€ 2,50</span><p>Vogelvoederbak.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
+                            <div class="product-info"><span class="category-tag bird-product-tag">Eigen vogelproduct</span><h3>Vogelvoederbak</h3><span class="product-price">€ 2,50</span><p>Vogelvoederbak.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Kattenvoer puzzel" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/kattenvoer-puzzel.jpg" data-desc="Voerpuzzel voor katten.">
+                        <div class="product-card" data-name="Kattenvoer puzzel" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/kattenvoer-puzzel.jpg" data-desc="Voerpuzzel voor katten."><p class="product-safety" style="font-size:.8rem;padding:.5rem" role="note">Voor dieren: gebruik onder toezicht, controleer op scherpe randen en losse delen en verwijder bij slijtage. Voor voercontact is geschikte materiaal- en procesbeoordeling nodig.</p>
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/kattenvoer-puzzel.jpg" alt="Kattenvoer puzzel" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Overig</span><h3>Kattenvoer puzzel</h3><span class="product-price">€ 2,00</span><p>Laat je kat spelenderwijs zoeken naar voer.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
-                        <div class="product-card" data-name="Hondenpoepzakjeshouder" data-price="2.00" data-category="gadget" data-img="fotos/web-fotos/hondenpoepzakjeshouder.jpg" data-desc="Handige houder voor hondenpoepzakjes.">
+                        <div class="product-card" data-name="Hondenpoepzakjeshouder" data-price="2.00" data-category="overig" data-img="fotos/web-fotos/hondenpoepzakjeshouder.jpg" data-desc="Handige houder voor hondenpoepzakjes.">
                             <div class="product-card-thumb-container"><img src="fotos/web-fotos/hondenpoepzakjeshouder.jpg" alt="Hondenpoepzakjeshouder" loading="lazy"></div>
                             <div class="product-info"><span class="category-tag">Gadget</span><h3>Hondenpoepzakjeshouder</h3><span class="product-price">€ 2,00</span><p>Neem zakjes gemakkelijk mee.</p><div class="product-action-btns"><button class="btn btn-cart add-to-cart-btn">🛒 In winkelwagen</button></div></div>
                         </div>
                         <!-- Eigen ontwerp: brede kaart onderaan Overig -->
                         <div class="product-card custom-design-card" data-name="Eigen ontwerp (3D-print)" data-price="0.00" data-category="overig" data-desc="Eigen ontwerp 3D-print printables makerworld creality cloud eigen print link kleur">
-                            <div class="custom-design-heading"><span class="category-tag">Eigen ontwerp</span><h3>Wil jij je eigen ontwerp laten printen?</h3><p>Stuur de link van je 3D-ontwerp. Wij bekijken het bestand en bepalen de prijs aan de hand van het printgewicht.</p></div>
+                            <div class="custom-design-heading"><span class="category-tag">Eigen ontwerp</span><h3>Wil jij je eigen ontwerp laten printen?</h3><p>Plak de link van je 3D-ontwerp of mail je bestand en wensen naar printify3dbedrijf@gmail.com. Wij bekijken het bestand en bepalen de prijs aan de hand van het printgewicht.</p></div>
                             <div class="custom-print-form">
                                 <div class="custom-print-link-field"><label for="customDesignUrl">Link naar het ontwerp</label><input id="customDesignUrl" type="url" placeholder="Plak hier je Printables-, MakerWorld- of Creality Cloud-link" autocomplete="url" required><small>Gebruik een openbare https-link zodat we het ontwerp kunnen bekijken.</small></div>
                                 <div class="custom-print-color-field"><label for="customPrintColor">Kies een kleur</label><select id="customPrintColor" class="select-modal">
@@ -810,21 +824,21 @@
                     </div>
 
                     <!-- RECENTE REVIEWS -->
-                    <div class="reviews-wrapper">
+                    <div class="reviews-wrapper" id="reviewsDisplay" hidden>
                         <h3>Laatste beoordelingen</h3>
                         <div id="recentReviewsContainer" class="reviews-list">
-                            <p class="no-reviews">Reviews laden…</p>
+                            <p class="no-reviews">Reviews verschijnen hier na controle en goedkeuring.</p>
                         </div>
                     </div>
 
-                    <div style="margin-bottom: 2rem;">
+                    <div id="allReviewsAction" style="margin-bottom: 2rem;" hidden>
                         <button id="openReviewsModalBtn" class="btn btn-outline full-width-btn">⭐ Bekijk alle klantbeoordelingen</button>
                     </div>
 
                     <!-- Review Formulier -->
                     <div class="review-form-container">
                         <h3>Plaats een review</h3>
-                        <p>Je review verschijnt meteen op de website.</p>
+                        <p>Elke review wordt eerst gecontroleerd en verschijnt pas na goedkeuring op de website.</p>
                         <form id="reviewForm">
                             <div class="form-group">
                                 <label for="reviewName">Jouw naam:</label>
@@ -844,6 +858,7 @@
                                 <label for="reviewText">Jouw review:</label>
                                 <textarea id="reviewText" rows="3" maxlength="1000" placeholder="Wat is je ervaring met onze producten?" required></textarea>
                             </div>
+                            <label class="review-consent"><input type="checkbox" id="reviewConsent" required> Ik geef toestemming om mijn review na controle openbaar te plaatsen.</label>
                             <button type="submit" class="btn btn-primary full-width-btn">Verstuur review</button>
                         </form>
                         <p id="reviewSubmissionStatus" role="status" aria-live="polite"></p>
@@ -872,7 +887,7 @@
                     <section class="plaza-card plaza-quiz-card" aria-labelledby="plazaQuizTitle">
                         <div class="plaza-card-icon">🎯</div><p class="plaza-kicker">20 vragen per ronde</p><h3 id="plazaQuizTitle">De 3D-quiz</h3>
                         <p class="plaza-intro">Hoeveel weet jij over ontwerpen, materialen en 3D-printen?</p>
-                        <div class="plaza-score-strip"><span id="plazaBestScore">🏆 Topscore: 0 / 20</span><span id="plazaRoundScore" hidden></span></div>
+                        <div class="plaza-score-strip"><span id="plazaBestScore" hidden></span><span id="plazaRoundScore" hidden></span></div>
                         <div id="plazaQuizWelcome" class="plaza-welcome"><p>Elke ronde krijgt een verse mix van vragen. Je ziet meteen of je antwoord goed is.</p><button id="plazaStartQuiz" class="btn btn-primary plaza-action" type="button">Start quiz</button></div>
                         <div id="plazaQuizGame" hidden><div class="plaza-question-meta"><span id="plazaQuestionNumber">Vraag 1 van 20</span><span class="plaza-progress-track"><span id="plazaQuizProgress"></span></span></div><h4 id="plazaQuestion"></h4><div id="plazaOptions" class="plaza-options"></div><div class="plaza-question-actions"><button id="plazaTip" class="btn btn-outline" type="button">💡 Tip</button><button id="plazaNextQuestion" class="btn btn-primary plaza-action" type="button" hidden>Volgende vraag →</button></div><p id="plazaTipText" class="plaza-tip-text" hidden></p><p id="plazaFeedback" role="status" aria-live="polite"></p></div>
                         <div id="plazaQuizResults" hidden><p class="plaza-results-score" id="plazaFinalScore"></p><p id="plazaResultMessage"></p><button id="plazaNewQuiz" class="btn btn-primary plaza-action" type="button">Start een nieuwe quiz</button></div>
@@ -900,18 +915,11 @@
                 </div>
 
                 <div class="about-card">
-                    <span class="badge">Wie zijn wij</span>
-                    <h3>Ons Verhaal</h3>
-                    <p>
-                        Printify 3D is begonnen als een eigen project uit interesse voor technologie, ontwerpen en 3D-printen. We testen productideeën, verbeteren onze ontwerpen en bouwen stap voor stap aan de webshop.
-                    </p>
-                    <p>
-                        We maken onze producten met 3D-printers en PLA-filament. We zijn een klein team en blijven leren en verbeteren; elke bestelling helpt ons om het assortiment en de webshop verder te ontwikkelen.
-                    </p>
-                    <div class="team-placeholder">
-                        <h3>Onze Toekomst</h3>
-                        <p>Ons doel is om in de toekomst door te groeien tot een volwaardig en gevestigd 3D-printbedrijf.</p>
-                    </div>
+                    <span class="badge">Ons team</span>
+                    <h3>Wie wij zijn</h3>
+                    <p>Wij zijn Fos en Yusuf. Samen vormen we het jonge team achter Printify 3D. Op 27 december 2026 zijn we allebei 11 jaar.</p>
+                    <p>We vinden 3D-printen leuk en maken handige en speelse producten. Met onze prints willen we ook wat geld verdienen.</p>
+                    <p>We zijn niet ingeschreven bij de Kamer van Koophandel en hebben geen KVK-nummer.</p>
                 </div>
 
                 <div class="about-card border-accent">
@@ -929,7 +937,7 @@
                             <div class="info-step-num">2</div>
                             <div>
                                 <strong>Verstuur je bestelling:</strong>
-                                <p>Kies in het overzicht of je de bestelling wilt opsturen via Gmail of je standaard e-mailprogramma.</p>
+                                <p>Bij automatisch versturen zie je een bevestiging zodra het formulier de aanvraag heeft geaccepteerd. Zonder automatische verzending open je een ingevulde e-mail en klik je zelf op Verzenden. Bewaar je winkelwagen totdat je bericht verstuurd is.</p>
                             </div>
                         </div>
                         <div class="info-step-item">
@@ -944,7 +952,7 @@
                     <div class="shipping-info-box">
                         <strong>📦 Verzendopties & Kosten:</strong>
                         <p>
-                            Binnen de mooie <strong>gemeente Velsen</strong> bezorgen wij je bestelling helemaal gratis! Woon je daarbuiten in Nederland, dan bedragen de verzendkosten <strong>€ 4,00</strong>. Bestellingen van buiten Nederland kunnen we helaas niet aannemen.
+                            We bezorgen uitsluitend op adressen in <strong>Nederland</strong>. Binnen gemeente Velsen bezorgen we gratis; voor adressen daarbuiten in Nederland rekenen we <strong>€ 4,00</strong>. We nemen geen bestellingen met een bezorgadres buiten Nederland aan.
                         </p>
                     </div>
                 </div>
@@ -956,7 +964,7 @@
                     <div class="faq-list">
                         <div>
                             <strong>❓ Welk materiaal gebruiken jullie voor de prints?</strong>
-                            <p>Wij printen uitsluitend met hoogwaardig PLA-filament. Dit is een sterk en biologisch afbreekbaar kunststof op basis van maiszetmeel.</p>
+                            <p>Wij printen uitsluitend met hoogwaardig PLA-filament. PLA is een kunststof die vaak uit plantaardige grondstoffen wordt gemaakt. Afbraak onder geschikte omstandigheden vindt vooral plaats bij industriële compostering. Gooi prints bij het restafval tenzij een lokale verwerker ze expliciet accepteert. PLA hoort niet in de gft-bak of natuur.</p>
                         </div>
                         <div>
                             <strong>❓ Wat is de levertijd van een product?</strong>
@@ -964,7 +972,7 @@
                         </div>
                         <div>
                             <strong>❓ Kan ik ook een eigen ontwerp aanleveren?</strong>
-                            <p>Zeker! Neem gerust contact met ons op via e-mail om de mogelijkheden voor maatwerk te bespreken.</p>
+                            <p>Ja. Plak een openbare https-link in het formulier Eigen ontwerp, of mail je ontwerp en wensen naar printify3dbedrijf@gmail.com. We bevestigen de prijs vooraf.</p>
                         </div>
                     </div>
                 </div>
@@ -1018,7 +1026,7 @@
                 <div id="pendingReviewsList" class="reviews-modal-scroll"></div>
             </section>
             <div id="reviewsModalList" class="reviews-modal-scroll">
-                <p class="no-reviews">Reviews laden…</p>
+                <p class="no-reviews">Er zijn nog geen goedgekeurde reviews.</p>
             </div>
         </div>
     </div>
@@ -1050,6 +1058,7 @@
                     <h2 id="modalProductTitle">Product Naam</h2>
                     <p id="modalProductPrice" class="product-price">€ 0,00</p>
                     <p id="modalProductDesc" class="detail-desc">Beschrijving van het product.</p>
+                    <p id="modalProductSafety" class="detail-safety" role="note" hidden></p>
 
                     <!-- SPIRAAL FIDGET MAAT OPTIE IN MODAL -->
                     <div id="modalSpiraalSizeWrapper" class="spiraal-modal-size-box">
@@ -1144,12 +1153,12 @@
             </section>
 
             <!-- AUTOMATISCHE VERZENDKOSTEN -->
-            <div class="delivery-options-box" style="background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
+            <div class="delivery-options-box" id="deliveryCostDetails" hidden style="background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
                 <label style="font-weight: 700; font-size: 0.92rem; display: block; margin-bottom: 0.6rem; color: var(--text-main);">
                     🚚 Verzendkosten:
                 </label>
                 <p style="margin:0; font-size:.88rem; color:#475569;">De kosten worden automatisch berekend met je postcode en woonplaats. Gemeente Velsen is gratis; buiten Velsen betaal je € 4,00.</p>
-                <div id="shippingStatusNotice" style="display: block; margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 6px; font-size: 0.86rem; line-height: 1.45;"></div>
+                <div id="shippingStatusNotice" hidden style="display: block; margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 6px; font-size: 0.86rem; line-height: 1.45;"></div>
             </div>
 
             <div class="cart-total-section" style="border-top: 1px solid var(--border); padding-top: 1rem; margin-bottom: 1.2rem;">
@@ -1157,9 +1166,9 @@
                     <span>Subtotaal artikelen:</span>
                     <span id="cartSubtotalDisplay">€ 0,00</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.95rem; color: #475569;">
+                <div id="cartShippingRow" hidden style="display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.95rem; color: #475569;">
                     <span>Verzendkosten:</span>
-                    <span id="cartShippingDisplay" style="font-weight: 700; color: var(--text-main);">€ 4,00</span>
+                    <span id="cartShippingDisplay" style="font-weight: 700; color: var(--text-main);">—</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; color: var(--text-main); border-top: 1px dashed var(--border); padding-top: 0.6rem;">
                     <span>Totaal te betalen:</span>
@@ -1216,7 +1225,17 @@
                         <input type="text" id="plaats" placeholder="Bijv. IJmuiden of Amsterdam" maxlength="70" required style="width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem; background: var(--white);">
                     </div>
                 </div>
+                <div class="form-group contact-preference-group">
+                    <label for="contactPreference">Hoe mogen we je benaderen? *</label>
+                    <select id="contactPreference" required>
+                        <option value="email">E-mail</option>
+                        <option value="whatsapp">WhatsApp</option>
+                    </select>
+                    <label for="phoneNumber">Telefoonnummer (alleen nodig voor WhatsApp):</label>
+                    <input type="tel" id="phoneNumber" autocomplete="tel" placeholder="Bijv. 06 12345678" maxlength="25">
+                </div>
                 <p style="margin:-1rem 0 1rem; font-size:.78rem; color:#64748b;">We controleren het adres bij de Nederlandse adresgegevens van PDOK.</p>
+                <p class="checkout-privacy-note">Je naam, e-mailadres en bezorgadres gebruiken we alleen om je bestelling af te handelen en de administratie bij te houden. <a href="privacy.html">Lees onze privacy- en bestelvoorwaarden</a>.</p>
             </div>
 
             <!-- Knoppen met fijne ruimte en professionele styling -->
@@ -1224,7 +1243,7 @@
                 <button id="checkoutEmailBtn" class="btn btn-primary full-width-btn bg-blue" type="button">
                     Bestelling afronden →
                 </button>
-                <p class="checkout-email-note">Daarna open je je mail om de bestelling naar Printify 3D te versturen.</p>
+                <p class="checkout-email-note" id="checkoutSendNote">Automatisch versturen is nog niet aangesloten. Je kunt een ingevuld bericht openen in Gmail of je mailapp; klik daar zelf op Verzenden.</p>
             </div>
         </div>
     </div>
@@ -1233,8 +1252,9 @@
     <div id="emailChooserModal" class="cart-modal">
         <div class="cart-modal-content max-w-420 text-center" style="padding: 2.2rem 1.8rem;">
             <span class="close-modal" id="closeEmailChooserModal">&times;</span>
-            <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">✉️ Kies je e-mailprogramma</h2>
-            <p class="chooser-sub" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.4rem;">De bestelling wordt automatisch geadresseerd aan <strong>printify3dbedrijf@gmail.com</strong>.</p>
+            <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">✉️ Bestelling via je mailapp</h2>
+            <p class="order-reference">Bestelnummer <strong id="mailOrderReference"></strong></p>
+            <p class="chooser-sub" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.4rem;">Je mailapp opent een ingevuld bericht. Je bestelling is pas verstuurd nadat je zelf op Verzenden klikt.</p>
             
             <div class="chooser-btns" style="display: flex; flex-direction: column; gap: 0.85rem;">
                 <button id="sendViaAppBtn" class="btn btn-primary full-width-btn bg-blue" style="padding: 0.85rem 1rem; font-size: 0.95rem; border-radius: 8px; font-weight: 600;">
@@ -1246,7 +1266,7 @@
             </div>
             
             <div id="emailSentNotification" style="display: none; margin-top: 1.2rem; padding: 0.9rem; background: #e0f2fe; color: #0369a1; border-radius: 8px; font-size: 0.88rem; text-align: left; line-height: 1.4; border: 1px solid #bae6fd;">
-                ℹ️ <strong>Je e-mailprogramma is geopend!</strong> Controleer de gegevens en klik in je mail-app op <em>"Verzenden"</em> om je bestelling definitief te versturen naar <strong>printify3dbedrijf@gmail.com</strong>.
+                ℹ️ <strong>Controleer je e-mailprogramma.</strong> Als het bericht is geopend, klik je daar op <em>Verzenden</em>. De website kan niet vaststellen of de e-mail is verstuurd. Je winkelwagen blijft bewaard. Adres <strong>printify3dbedrijf@gmail.com</strong>.
             </div>
         </div>
     </div>
@@ -1256,13 +1276,14 @@
         <div class="cart-modal-content max-w-420 text-center" style="padding: 2.2rem 1.8rem;">
             <span class="close-modal" id="closeSuccessModal">&times;</span>
             <div style="width: 65px; height: 65px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.2rem auto; font-weight: bold; border: 2px solid #86efac;">✓</div>
-            <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text-main);">Bedankt voor je bestelling!</h2>
+            <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text-main);">Aanvraag ontvangen</h2>
+            <p class="order-reference">Bestelnummer <strong id="successOrderReference"></strong></p>
             <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.1rem; line-height: 1.5;">
-                We hebben je bestelling direct verwerkt en verzonden naar <strong>printify3dbedrijf@gmail.com</strong>!
+                Het bestelformulier heeft je aanvraag geaccepteerd. We controleren deze en nemen contact met je op over betaling en levering.
             </p>
 
             <div style="background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.85rem; margin-bottom: 1.2rem; text-align: left; font-size: 0.85rem; color: #0369a1; line-height: 1.4;">
-                ⏳ <strong>Let op:</strong> Het kan <strong>1 tot 2 minuten</strong> duren voordat de e-mail arriveert in de mailbox van Printify 3D. Geen zorgen, je bestelling is veilig verzonden!
+                We hebben je aanvraag ontvangen. Dit is nog geen betaalbevestiging of akkoord op een afwijkend maatwerkontwerp.
             </div>
             
             <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem;">
@@ -1289,22 +1310,25 @@
 
     <!-- Footer -->
 
-    <aside class="pilot-chat" id="pilotChat" aria-label="Printify Pilot AI chat">
+    <aside class="pilot-chat" id="pilotChat" aria-label="Printify Pilot chat">
         <section class="pilot-chat-panel" id="pilotChatPanel" aria-label="Chatvenster" hidden>
-            <header><div><strong>Printify Pilot AI</strong><small>Producten, bestellen en ideeën</small></div><button id="pilotChatClose" type="button" aria-label="Chat sluiten">×</button></header>
-            <div class="pilot-chat-messages" id="pilotChatMessages" aria-live="polite"><p class="pilot-message pilot-bot">Hoi! Ik help je kiezen, geef productinformatie en denk mee met ideeën. Waar ben je naar op zoek?</p></div>
+            <header><div><strong>Printify Pilot</strong><small>Hulp bij kiezen · informatie over deze site</small></div><button id="pilotChatClose" type="button" aria-label="Chat sluiten">×</button></header>
+            <div class="pilot-chat-messages" id="pilotChatMessages" aria-live="polite"><p class="pilot-message pilot-bot">Hoi! Ik help je kiezen en beantwoord vragen over deze webshop, producten, bestellen en retouren. Waar zoek je hulp bij?</p></div>
             <form id="pilotChatForm"><input id="pilotChatInput" autocomplete="off" placeholder="Typ je vraag…" aria-label="Je bericht"><button type="submit" aria-label="Bericht versturen">➤</button></form>
         </section>
-        <button id="pilotChatToggle" class="pilot-chat-toggle" type="button" aria-expanded="false" aria-controls="pilotChatPanel"><span aria-hidden="true">✦</span><span class="pilot-chat-label">Printify Pilot AI</span></button>
+        <button id="pilotChatToggle" class="pilot-chat-toggle" type="button" aria-expanded="false" aria-controls="pilotChatPanel"><span aria-hidden="true">✦</span><span class="pilot-chat-label">Printify Pilot</span></button>
     </aside>
 
     <footer>
         <div class="container">
             <p>&copy; 2026 Printify 3D - Van idee naar 3D. Alle rechten voorbehouden.</p>
+            <p><a href="privacy.html">Privacy &amp; bestelvoorwaarden</a> · <a href="retour.html">Retour &amp; herroeping</a> · <a href="mailto:printify3dbedrijf@gmail.com">Contact</a></p>
         </div>
     </footer>
 
+    <script src="pilot-antwoorden.js"></script>
     <script src="script.js"></script>
+    <script src="ai-assistent.js"></script>
     <script src="reviews.js"></script>
     <script>
         (function() {
@@ -1318,6 +1342,20 @@
             document.addEventListener('DOMContentLoaded', () => {
                 // --- BESTELLEN LOGICA ---
                 const checkoutEmailBtn = document.getElementById('checkoutEmailBtn');
+                let orderReference = '';
+                let orderFingerprint = '';
+                function getOrderReference(data) {
+                    const fingerprint = JSON.stringify([data.klantNaam, data.email, data.adres, data.itemsDescription, data.totalPrice]);
+                    if (!orderReference || fingerprint !== orderFingerprint) {
+                        const bytes = new Uint8Array(8);
+                        if (window.crypto?.getRandomValues) window.crypto.getRandomValues(bytes);
+                        else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+                        orderReference = 'P3D-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+                        orderFingerprint = fingerprint;
+                    }
+                    return orderReference;
+                }
+
                 const successModal = document.getElementById('orderSuccessModal');
                 const closeSuccessBtn = document.getElementById('closeSuccessModal');
                 const finishSuccessBtn = document.getElementById('finishOrderSuccessBtn');
@@ -1385,6 +1423,17 @@
                 const totalPriceDisplay = document.getElementById('cartTotalPrice');
                 const plaatsInput = document.getElementById('plaats');
                 const postcodeInput = document.getElementById('postcode');
+                const contactPreference = document.getElementById('contactPreference');
+                const contactPhone = document.getElementById('phoneNumber');
+                const updatePhoneRequirement = () => {
+                    if (contactPhone) contactPhone.required = contactPreference?.value === 'whatsapp';
+                };
+                contactPreference?.addEventListener('change', updatePhoneRequirement);
+                updatePhoneRequirement();
+                const checkoutSendNote = document.getElementById('checkoutSendNote');
+                if (checkoutSendNote && String(window.PRINTIFY_WEB3FORMS_ACCESS_KEY || '').trim()) {
+                    checkoutSendNote.textContent = 'Na adrescontrole verstuurt het formulier je aanvraag. Bij een bevestigde verzending nemen we contact op over de bestelling.';
+                }
 
                 function isVelsenMunicipality(plaats, postcode) {
                     const p = (plaats || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
@@ -1514,6 +1563,12 @@
                     const plaats = (plaatsInput?.value || '').trim();
                     const postcode = (postcodeInput?.value || '').trim();
                     const hasCartItems = (window.cart && window.cart.length > 0) || Boolean(document.querySelector('#cartItemsList .cart-item'));
+                    const deliveryCostDetails = document.getElementById('deliveryCostDetails');
+                    const cartShippingRow = document.getElementById('cartShippingRow');
+                    if (deliveryCostDetails) deliveryCostDetails.hidden = !hasCartItems;
+                    if (cartShippingRow) cartShippingRow.hidden = !hasCartItems;
+                    if (shippingStatusNotice) shippingStatusNotice.hidden = !hasCartItems;
+                    if (shippingStatusNotice) shippingStatusNotice.style.display = hasCartItems ? 'block' : 'none';
 
                     const isFree = Boolean(plaats && postcode && isVelsenMunicipality(plaats, postcode));
 
@@ -1522,8 +1577,8 @@
 
                     if (subtotalDisplay) subtotalDisplay.textContent = '€ ' + subtotal.toFixed(2).replace('.', ',');
                     if (shippingDisplay) {
-                        if (subtotal === 0) {
-                            shippingDisplay.textContent = '€ 0,00';
+                        if (!hasCartItems) {
+                            shippingDisplay.textContent = '—';
                             shippingDisplay.style.color = '#64748b';
                         } else if (isFree) {
                             shippingDisplay.textContent = 'Gratis (€ 0,00)';
@@ -1567,6 +1622,8 @@
                 function getOrderData() {
                     const klantNaam = document.getElementById('klantNaam')?.value.trim() || document.getElementById('voornaam')?.value.trim() || '';
                     const email = document.getElementById('email')?.value.trim() || '';
+                    const contactPreference = document.getElementById('contactPreference')?.value || 'email';
+                    const phoneNumber = document.getElementById('phoneNumber')?.value.trim() || '';
                     const straat = document.getElementById('straatHuisnummer')?.value.trim() || '';
                     const postcode = document.getElementById('postcode')?.value.trim() || '';
                     const plaats = document.getElementById('plaats')?.value.trim() || '';
@@ -1613,6 +1670,8 @@
                     return {
                         klantNaam,
                         email,
+                        contactPreference,
+                        phoneNumber,
                         straat,
                         postcode,
                         plaats,
@@ -1652,6 +1711,18 @@
                     if (!emailInput?.checkValidity() || !data.email) {
                         alert('Vul een geldig e-mailadres in.');
                         emailInput?.focus();
+                        return null;
+                    }
+                    const preferenceInput = document.getElementById('contactPreference');
+                    const phoneInput = document.getElementById('phoneNumber');
+                    if (data.contactPreference === 'whatsapp' && !data.phoneNumber) {
+                        alert('Vul je telefoonnummer in als je wilt dat we via WhatsApp contact opnemen.');
+                        phoneInput?.focus();
+                        return null;
+                    }
+                    if (data.contactPreference === 'whatsapp' && !/^\+?[0-9 ()-]{8,25}$/.test(data.phoneNumber)) {
+                        alert('Controleer je telefoonnummer.');
+                        phoneInput?.focus();
                         return null;
                     }
                     if (!streetPattern.test(data.straat) || !houseNumberPattern.test(data.straat)) {
@@ -1718,8 +1789,8 @@
 
                 function completeOrderFlow() {
                     const cartModal = document.getElementById('cartModal');
-                    if (cartModal) cartModal.classList.remove('active');
-                    if (emailModal) emailModal.classList.remove('active');
+                    if (cartModal) { cartModal.classList.remove('active'); cartModal.style.display = 'none'; }
+                    if (emailModal) { emailModal.classList.remove('active'); emailModal.style.display = 'none'; }
 
                     const cartItemsList = document.getElementById('cartItemsList');
                     if (cartItemsList) {
@@ -1737,18 +1808,19 @@
                     try {
                         localStorage.removeItem('cart');
                         localStorage.removeItem('printify_cart');
-                        if (window.cart && Array.isArray(window.cart)) window.cart = [];
+                        if (Array.isArray(window.cart)) window.cart.splice(0);
+                        window.refreshPrintifyCart?.();
                     } catch (e) {}
 
-                    ['klantNaam', 'voornaam', 'achternaam', 'email', 'straatHuisnummer', 'postcode', 'plaats'].forEach(id => {
+                    ['klantNaam', 'voornaam', 'achternaam', 'email', 'straatHuisnummer', 'postcode', 'plaats', 'phoneNumber'].forEach(id => {
                         const el = document.getElementById(id);
                         if (el) el.value = '';
                     });
 
-                    if (successModal) successModal.classList.add('active');
+                    openSuccess();
                 }
 
-                // Bestelling versturen via het e-mailprogramma.
+                // Verstuur automatisch met Web3Forms zodra de Access Key is ingesteld.
                 if (checkoutEmailBtn) {
                     checkoutEmailBtn.addEventListener('click', async (e) => {
                         e.preventDefault();
@@ -1759,6 +1831,50 @@
                         checkoutEmailBtn.disabled = false;
                         checkoutEmailBtn.innerHTML = originalEmailButtonHtml;
                         if (!data) {
+                            return;
+                        }
+
+                        const reference = getOrderReference(data);
+                        const mailRef = document.getElementById('mailOrderReference');
+                        if (mailRef) mailRef.textContent = reference;
+                        const successRef = document.getElementById('successOrderReference');
+                        if (successRef) successRef.textContent = reference;
+                        const accessKey = String(window.PRINTIFY_WEB3FORMS_ACCESS_KEY || '').trim();
+                        if (accessKey) {
+                            checkoutEmailBtn.disabled = true;
+                            checkoutEmailBtn.textContent = '⏳ Bestelling versturen…';
+                            try {
+                                const response = await fetch('https://api.web3forms.com/submit', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                                    body: JSON.stringify({
+                                        access_key: accessKey,
+                                        subject: `Printify 3D bestelling ${reference} - ${data.klantNaam}`,
+                                        order_reference: reference,
+                                        from_name: 'Printify 3D webshop',
+                                        name: data.klantNaam,
+                                        email: data.email,
+                                        phone: data.phoneNumber || 'Niet opgegeven',
+                                        contact_preference: data.contactPreference === 'whatsapp' ? 'WhatsApp' : 'E-mail',
+                                        address: data.adres,
+                                        items: data.itemsDescription.join('\\n'),
+                                        subtotal: data.subtotal,
+                                        shipping: data.shippingText,
+                                        total: data.totalPrice,
+                                        replyto: data.email
+                                    })
+                                });
+                                const result = await response.json();
+                                if (!response.ok || !result.success) throw new Error('Bestelling kon niet worden verzonden.');
+                                completeOrderFlow();
+                                orderReference = ""; orderFingerprint = "";
+                            } catch (error) {
+                                alert('We konden de verzending niet bevestigen. Controleer eerst of je aanvraag is aangekomen via printify3dbedrijf@gmail.com voordat je opnieuw verstuurt. Je winkelwagen blijft bewaard.');
+                                if (emailModal) emailModal.classList.add('active');
+                            } finally {
+                                checkoutEmailBtn.disabled = false;
+                                checkoutEmailBtn.innerHTML = 'Bestelling afronden →';
+                            }
                             return;
                         }
 
@@ -1775,8 +1891,9 @@
                     if (!data) return;
 
                     const targetEmail = 'printify3dbedrijf@gmail.com';
-                    const subject = `Nieuwe 3D-Print Bestelling - ${data.klantNaam}`;
-                    const body = `Hallo Printify 3D,\n\nIk wil graag de volgende bestelling plaatsen:\n\n📦 BESTELDE ARTIKELEN:\n${data.itemsDescription.join('\n')}\n\nSubtotaal: ${data.subtotal}\nBezorgoptie: ${data.shippingText}\n💰 TOTAALBEDRAG: ${data.totalPrice}\n\n👤 MIJN GEGEVENS:\nNaam: ${data.klantNaam}\nE-mail: ${data.email}\nAdres: ${data.adres}\n\nGraag ontvang ik het betaalverzoek. Alvast bedankt!`;
+                    const reference = getOrderReference(data);
+                    const subject = `Printify 3D bestelling ${reference} - ${data.klantNaam}`;
+                    const body = `Hallo Printify 3D,\n\nBestelnummer: ${reference}\nBewaar dit nummer voor je retour of vraag.\n\nIk wil graag de volgende bestelling plaatsen:\n\n📦 BESTELDE ARTIKELEN:\n${data.itemsDescription.join('\n')}\n\nSubtotaal: ${data.subtotal}\nBezorgoptie: ${data.shippingText}\n💰 TOTAALBEDRAG: ${data.totalPrice}\n\n👤 MIJN GEGEVENS:\nNaam: ${data.klantNaam}\nE-mail: ${data.email}\nAdres: ${data.adres}\nVoorkeur voor contact: ${data.contactPreference === 'whatsapp' ? 'WhatsApp' : 'E-mail'}\nTelefoon: ${data.phoneNumber || 'Niet opgegeven'}\n\nGraag ontvang ik het betaalverzoek. Alvast bedankt!`;
 
                     if (isGmail) {
                         const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1839,12 +1956,5 @@
             });
         })();
     </script>
-<script>
-(()=>{let b=document.getElementById('hamburger'),n=document.getElementById('navLinks');if(!b||!n)return;
- const sync=()=>b.setAttribute('aria-expanded',String(n.classList.contains('active')));
- b.addEventListener('click',()=>requestAnimationFrame(sync));n.addEventListener('click',()=>requestAnimationFrame(sync));
- document.addEventListener('click',()=>requestAnimationFrame(sync));
-})();
-</script></body>
+</body>
 </html>
-
